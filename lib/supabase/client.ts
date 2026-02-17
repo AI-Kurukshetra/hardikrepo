@@ -1,5 +1,7 @@
-import { createBrowserSupabaseClient } from "@supabase/auth-helpers-nextjs";
+"use client";
+
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 
 export function getSupabaseBrowserClient() {
-  return createBrowserSupabaseClient();
+  return createClientComponentClient();
 }

@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Route } from "next";
-import { createBrowserSupabaseClient } from "@supabase/auth-helpers-nextjs";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export default function SignInPage() {
-  const supabase = createBrowserSupabaseClient();
+export const dynamic = "force-dynamic";
+
+function SignInForm() {
+  const supabase = useMemo(() => createClientComponentClient(), []);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -71,5 +73,13 @@ export default function SignInPage() {
         No account? <Link href="/sign-up" className="text-brand-600 font-medium">Create one</Link>
       </p>
     </div>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={<div className="text-sm text-slate-500">Loading sign-in…</div>}>
+      <SignInForm />
+    </Suspense>
   );
 }
